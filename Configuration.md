@@ -5,6 +5,53 @@ To configure `occasion`, you need to edit the `occasions.json` file inside your 
 | macOS    | `$HOME/Library/Application Support`   | `/Users/Alice/Library/Application Support` |
 | Windows  | `{FOLDERID_RoamingAppData}`           | `C:\Users\Alice\AppData\Roaming`           |
 
+## home-manager module
+The [home-manager module](https://github.com/itscrystalline/occasion?tab=readme-ov-file#nix-with-flakes) is available under `(config.)programs.occasion`.
+
+The available options are as follows:
+
+**`programs.occasion.enable`**
+
+- **Type:** `boolean`
+- **Default:** `false`
+- **Description:**  
+  Enable `occasion`.
+
+**`programs.occasion.package`**
+
+- **Type:** `package`
+- **Default:** `occasion`
+- **Description:**  
+  The package to use for `occasion`.
+
+**`programs.occasion.settings`**
+
+- **Type:** `JSON` (object)
+- **Default:** `{}`
+- **Description:**  
+  JSON configuration for `occasion`, which will be written to `~/.config/occasions.json`.
+  See [the schema down below](#Schema) for available options.
+
+- **Example:**
+  ```nix
+  {
+    dates = [
+      {
+        message = "hello friday!";
+        time = {
+          day_of = {
+            week = ["Friday"];
+          };
+        };
+      }
+    ];
+    multiple_behavior = {
+      all = {
+        seperator = "";
+      };
+    };
+  }
+  ```
 
 ## Schema
 
