@@ -20,8 +20,8 @@ The available options are as follows:
 **`programs.occasion.package`**
 
 - **Type:** `package`
-- **Default:** `occasion`
-- **Description:**  
+- **Default:** `inputs.occasion.packages.${pkgs.system}.occasion`
+- **Description:**
   The package to use for `occasion`.
 
 **`programs.occasion.settings`**
